@@ -1,0 +1,21 @@
+global:
+  dockerHubUser: "jrthunder"
+
+postgres:
+  image: postgres:16
+  dbName: guess_game
+  user: guess_user
+  password: guess_password
+  storageSize: 1Gi
+
+backend:
+  imageName: "kub-backend"
+  tag: "latest"
+  minReplicas: 2
+  maxReplicas: 5
+  targetCPU: 50
+
+frontend:
+  imageName: "kub-frontend"
+  tag: "latest"
+  nodePort: 30080

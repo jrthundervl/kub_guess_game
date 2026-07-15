@@ -1,0 +1,35 @@
+# Serviço do Postgres
+apiVersion: v1
+kind: Service
+metadata:
+  name: postgres-service
+spec:
+  ports:
+    - port: 5432
+  selector:
+    app: postgres
+---
+# Serviço do Backend
+apiVersion: v1
+kind: Service
+metadata:
+  name: backend-service
+spec:
+  ports:
+    - port: 5000
+  selector:
+    app: backend
+---
+# Serviço do Frontend (Exposto externamente)
+apiVersion: v1
+kind: Service
+metadata:
+  name: frontend-service
+spec:
+  type: NodePort
+  ports:
+    - port: 80
+      targetPort: 80
+      nodePort: {{ .Values.frontend.nodePort }}
+  selector:
+    app: frontend

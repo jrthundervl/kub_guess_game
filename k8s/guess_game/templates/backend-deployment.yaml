@@ -1,0 +1,41 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: backend
+spec:
+  selector:
+    matchLabels:
+      app: backend
+  template:
+    metadata:
+      labels:
+        app: backend
+    spec:
+      containers:
+        - name: backend
+          image: "{{ .Values.global.dockerHubUser }}/{{ .Values.backend.imageName }}:{{ .Values.backend.tag }}"
+          imagePullPolicy: Always
+          env:
+            - name: FLASK_APP
+              value: "run:app"
+            - name: FLASK_DB_TYPE
+              value: "postgres"
+            - name: FLASK_DB_USER
+              value: {{ .Values.postgres.user }}
+            - name: FLASK_DB_NAME
+              value: {{ .Values.postgres.dbName }}
+            - name: FLASK_DB_PASSWORD
+              value: {{ .Values.postgres.password }}
+            - name: FLASK_DB_HOST
+              value: "postgres-service"
+            - name: FLASK_DB_PORT
+              value: "5432"
+          ports:
+            - containerPort: 5000
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "128Mi"
+            limits:
+              cpu: "200m"
+              memory: "256Mi"
